@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --black: #0a0a0a;
+  --white: #f5f0e8;
+  --grey-bg: #e8e4dc;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --green: #2d5a3d;
+  --text-dark: #1a1a1a;
+  --text-muted: #5a5a5a;
+  --card-bg: #ffffff;
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+  --radius: 4px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  color: var(--text-dark);
+  background-color: var(--grey-bg);
+  line-height: 1.7;
+}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.change-nav {
+  background-color: var(--black) !important;
+  border-bottom: 1px solid rgba(200,168,75,0.3);
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem !important;
+  color: var(--gold) !important;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+}
+
+.navbar-brand:hover { opacity: 0.85; }
+
+.nav-link {
+  font-size: 0.82rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: rgba(245,240,232,0.75) !important;
+  transition: color 0.2s !important;
+  padding: 0.4rem 1rem !important;
+  position: relative;
+}
+
+.nav-link:hover { color: var(--gold) !important; }
+
+.form-control {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  color: white !important;
+  font-size: 0.85rem !important;
+  border-radius: var(--radius) !important;
+}
+
+.form-control::placeholder { color: rgba(255,255,255,0.35) !important; }
+.form-control:focus { box-shadow: 0 0 0 2px rgba(200,168,75,0.4) !important; border-color: var(--gold) !important; }
+
+.btn-outline-success {
+  border-color: var(--gold) !important;
+  color: var(--gold) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.08em !important;
+  border-radius: var(--radius) !important;
+  transition: all 0.2s !important;
+}
+
+.btn-outline-success:hover {
+  background: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+/* ─── BODY ────────────────────────────────────────────── */
+.backchange-body { background-color: var(--grey-bg); min-height: 100vh; }
+
+/* ─── H1 DISTRICT TITLE ───────────────────────────────── */
+h1.text-center {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 700 !important;
+  color: var(--black) !important;
+  padding-top: 3rem !important;
+  padding-bottom: 0.6rem !important;
+  margin-bottom: 0.4rem !important;
+}
+
+h1.text-center + *,
+h1.text-center ~ p:first-of-type {
+  /* handled below */
+}
+
+/* Gold rule under district page h1 */
+h1.text-center::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0.7rem auto 0;
+}
+
+/* ─── BODY PARAGRAPHS ─────────────────────────────────── */
+.backchange-body > p {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  line-height: 1.88;
+}
+
+/* ─── KEY FACTS UL ────────────────────────────────────── */
+.backchange-body > ul {
+  max-width: 800px;
+  margin: 0.5rem auto 2.5rem;
+  padding: 2rem 2.5rem;
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.backchange-body > ul h1 {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.3rem !important;
+  color: var(--gold) !important;
+  margin-bottom: 1.1rem !important;
+  font-style: italic;
+  padding-top: 0 !important;
+}
+
+.backchange-body > ul h1::after { display: none !important; }
+
+.backchange-body > ul li {
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.93rem;
+  color: rgba(245,240,232,0.82);
+}
+
+.backchange-body > ul li:last-child { border-bottom: none; }
+
+/* ─── CAROUSEL ────────────────────────────────────────── */
+.carousel {
+  max-width: 900px;
+  margin: 0 auto 3.5rem !important;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.carousel-item img {
+  max-height: 500px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 10% !important;
+}
+
+/* ─── DISTRICT CARDS ──────────────────────────────────── */
+.container .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1.5rem !important;
+  justify-content: center !important;
+  padding: 2.5rem 1rem !important;
+}
+
+.container .row > .col {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+
+.card {
+  width: 255px !important;
+  border: none !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+  background: var(--card-bg) !important;
+}
+
+.card:hover {
+  transform: translateY(-7px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.card-img-top {
+  height: 160px !important;
+  object-fit: cover !important;
+}
+
+.card-body { padding: 1.2rem !important; }
+
+.card-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--black) !important;
+  margin-bottom: 0.45rem !important;
+}
+
+.card-text {
+  font-size: 0.82rem !important;
+  color: var(--text-muted) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 1rem !important;
+}
+
+.btn-primary {
+  background: var(--black) !important;
+  border: 1.5px solid var(--black) !important;
+  color: var(--white) !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  padding: 0.38rem 1rem !important;
+  border-radius: var(--radius) !important;
+  transition: all 0.2s !important;
+}
+
+.btn-primary:hover {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.site-footer {
+  background: var(--black);
+  color: rgba(245,240,232,0.45);
+  text-align: center;
+  padding: 1.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(200,168,75,0.2);
+  margin-top: 3rem;
+}
+
+.site-footer span { color: var(--gold); }
+
+/* ─── CONTACT FORM ────────────────────────────────────── */
+.contact-wrap {
+  max-width: 580px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.contact-wrap h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+}
+
+.contact-wrap .sub {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #d0ccc4;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  background: white;
+  transition: border-color 0.2s;
+  display: block;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.15);
+}
+
+.contact-form textarea { min-height: 130px; resize: vertical; }
+
+.contact-form button {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 0.85rem 2.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.contact-form button:hover { background: var(--gold); color: var(--black); }
+
+/* ─── HOME PAGE ───────────────────────────────────────── */
+.home-question {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  font-style: italic;
+  color: var(--black);
+  text-align: center;
+  max-width: 720px;
+  margin: 2.5rem auto 1rem;
+  padding: 0 1.5rem;
+  line-height: 1.4;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .card { width: 100% !important; }
+  .container .row { padding: 1.5rem 0.75rem !important; gap: 1rem !important; }
+  .carousel { margin-bottom: 2rem !important; }
+  .backchange-body > ul { padding: 1.5rem; }
+}
